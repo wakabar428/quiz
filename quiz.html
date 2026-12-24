@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>LOLクイズ</title>
+    <style>
+        body {
+            background-color: #111;
+            color: white;
+            text-align: center;
+            font-family: sans-serif;
+        }
+        h1 {
+            color: gold;
+        }
+        button {
+            background-color: #222;
+            color: white;
+            border: 1px solid gold;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>LOLクイズ</h1>
+    <p id="question"></p>
+    <div id="choices"></div>
+    <p id="result"></p>
+    <button id="next">次へ</button>
+    <script>
+        const quiz = [{
+            question: "オーンのRの名前は？",
+            choices: ["鍛冶神の呼び声", "氷河の裂け目", "死の宣告", "裁き"], answer: 0
+        },
+        {
+            question: "アカリのRの名前は？",
+            choices: ["影の舞", "完遂", "影の刃", "影の舞踏"], answer: 1
+        },
+        {
+            question: "カサンテのRの名前は？",
+            choices: ["死の宣告", "死の舞踏", "死の舞", "オールアウト"], answer: 3
+        },
+        {
+            question: "アーリのRの名前は？",
+            choices: ["狐火", "狐の舞", "スピリットラッシュ", "狐の舞踏"], answer: 2
+        },
+        ];
+        let current = 0;
+        let score = 0;
+        function showQuestion() {
+            const q = quiz[current];
+            document.querySelector("#question").textContent = q.question;
+            const choicesDiv = document.querySelector("#choices");
+            choicesDiv.innerHTML = "";
+            q.choices.forEach((choice, index) => {
+                const button = document.createElement("button");
+                button.textContent = choice;
+                button.addEventListener("click", () => {
+                    if (index === q.answer) {
+                        document.querySelector("#result").textContent = "正解!";
+                        score++;
+                    } else {
+                        document.querySelector("#result").textContent = "不正解";
+                    }
+                });
+                choicesDiv.appendChild(button);
+            });
+        }
+        showQuestion();  
+        document.querySelector("#next").addEventListener("click", () => {
+            current++;
+            if (current < quiz.length) {
+                document.querySelector("#result").textContent = "";
+                showQuestion();
+            } else {
+                document.querySelector("#question").textContent = "終了！";
+                document.querySelector("#choices").innerHTML = "";
+                document.querySelector("#result").textContent = `${quiz.length}問中${score}問正解`;
+            }
+        });
+    </script>
+</body>
+
+</html>
